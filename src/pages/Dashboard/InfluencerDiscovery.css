@@ -1,0 +1,755 @@
+/* Influencer Discovery Page Styles - Properly Scoped */
+.influencer-discovery {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: 1rem;
+}
+
+/* Force PageSectionHeader to be visible */
+.influencer-discovery .psh-container {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Platform Tabs - Scoped */
+.influencer-discovery .platform-tabs {
+  display: flex !important;
+  gap: 0.5rem;
+  background: white !important;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem !important;
+}
+
+.influencer-discovery .platform-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: white;
+  color: #64748b;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.influencer-discovery .platform-tab:hover {
+  border-color: #e91e63;
+  color: #e91e63;
+}
+
+.influencer-discovery .platform-tab.active {
+  background: #e91e63;
+  border-color: #e91e63;
+  color: white;
+}
+
+.influencer-discovery .platform-tab i {
+  font-size: 1.1rem;
+}
+
+/* Search and Actions Bar - Scoped */
+.influencer-discovery .search-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  gap: 1rem;
+}
+
+.influencer-discovery .search-section {
+  flex: 1;
+  max-width: 400px;
+}
+
+.influencer-discovery .search-box {
+  position: relative;
+}
+
+.influencer-discovery .search-icon {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 0.875rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.influencer-discovery .search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.influencer-discovery .search-input:focus {
+  outline: none;
+  border-color: #e91e63;
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+  background: white;
+}
+
+.influencer-discovery .actions-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.influencer-discovery .bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.influencer-discovery .select-all {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+}
+
+.influencer-discovery .select-all input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #e91e63;
+}
+
+/* Main Content - Scoped */
+.influencer-discovery .discovery-main {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  min-height: 600px;
+}
+
+/* Filters Sidebar - Scoped */
+.influencer-discovery .filters-sidebar {
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  height: fit-content;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.influencer-discovery .filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0.75rem 0.75rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.influencer-discovery .filter-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.influencer-discovery .filter-toggle {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.influencer-discovery .filters-content {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.influencer-discovery .filters-content.expanded {
+  display: flex;
+}
+
+.influencer-discovery .filter-group {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 0.75rem;
+}
+
+.influencer-discovery .filter-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.influencer-discovery .filter-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  padding: 0.375rem 0;
+  border-radius: 0.375rem;
+  transition: background-color 0.2s ease;
+}
+
+.influencer-discovery .filter-label:hover {
+  background: #f1f5f9;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.influencer-discovery .filter-label i {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.influencer-discovery .range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.influencer-discovery .range-inputs input {
+  flex: 1;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  background: #f9fafb;
+  transition: all 0.2s ease;
+}
+
+.influencer-discovery .range-inputs input:focus {
+  outline: none;
+  border-color: #e91e63;
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.1);
+  background: white;
+}
+
+.influencer-discovery .range-inputs span {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.influencer-discovery .checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.influencer-discovery .checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #374151;
+  cursor: pointer;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.influencer-discovery .checkbox-item:hover {
+  background: #f1f5f9;
+}
+
+.influencer-discovery .checkbox-item input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #e91e63;
+}
+
+.influencer-discovery .filter-actions {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Influencers List - Scoped */
+.influencer-discovery .influencers-list {
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Professional List Header */
+.influencer-discovery .list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+  border: 1px solid rgba(228, 0, 75, 0.08);
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.influencer-discovery .list-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #E4004B 0%, #ff1744 50%, #E4004B 100%);
+}
+
+/* Results Summary Section */
+.influencer-discovery .results-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.influencer-discovery .results-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.influencer-discovery .results-text {
+  font-size: 0.95rem;
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.influencer-discovery .results-range {
+  font-weight: 700;
+  color: #E4004B;
+  background: rgba(228, 0, 75, 0.08);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.influencer-discovery .results-total {
+  font-weight: 700;
+  color: #1f2937;
+  background: rgba(31, 41, 55, 0.08);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.influencer-discovery .results-badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #E4004B 0%, #c8003f 100%);
+  color: white;
+  padding: 0.375rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(228, 0, 75, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.influencer-discovery .badge-text {
+  margin: 0;
+}
+
+/* List Controls Section */
+.influencer-discovery .list-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.influencer-discovery .control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.influencer-discovery .control-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.influencer-discovery .select-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.influencer-discovery .rows-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 0.625rem 2.5rem 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.influencer-discovery .rows-select:hover {
+  border-color: #E4004B;
+  box-shadow: 0 2px 8px rgba(228, 0, 75, 0.15);
+}
+
+.influencer-discovery .rows-select:focus {
+  outline: none;
+  border-color: #E4004B;
+  box-shadow: 0 0 0 3px rgba(228, 0, 75, 0.1);
+}
+
+.influencer-discovery .select-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  font-size: 0.75rem;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.influencer-discovery .select-wrapper:hover .select-icon {
+  color: #E4004B;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .influencer-discovery .list-header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: stretch;
+  }
+
+  .influencer-discovery .results-summary {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .influencer-discovery .results-info {
+    align-items: center;
+  }
+
+  .influencer-discovery .results-text {
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .influencer-discovery .results-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .influencer-discovery .list-controls {
+    justify-content: center;
+  }
+
+  .influencer-discovery .control-group {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .influencer-discovery .control-label {
+    font-size: 0.8rem;
+  }
+
+  .influencer-discovery .rows-select {
+    font-size: 0.8rem;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .influencer-discovery .list-header {
+    padding: 0.75rem;
+  }
+
+  .influencer-discovery .results-text {
+    font-size: 0.8rem;
+  }
+
+  .influencer-discovery .results-range,
+  .influencer-discovery .results-total {
+    font-size: 0.8rem;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .influencer-discovery .results-badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+
+/* Table - Scoped */
+.influencer-discovery .influencers-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.influencer-discovery .table-header {
+  display: grid;
+  grid-template-columns: 50px 1fr 120px 120px 100px;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.influencer-discovery .table-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 120px 120px 100px;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+.influencer-discovery .table-row:hover {
+  background: #f8fafc;
+}
+
+.influencer-discovery .table-cell {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.influencer-discovery .checkbox-cell {
+  justify-content: center;
+}
+
+.influencer-discovery .checkbox-cell input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #e91e63;
+}
+
+.influencer-discovery .influencer-cell {
+  min-width: 0;
+}
+
+.influencer-discovery .influencer-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.influencer-discovery .influencer-avatar {
+  flex-shrink: 0;
+}
+
+.influencer-discovery .avatar-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e91e63, #ad1457);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.influencer-discovery .influencer-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.influencer-discovery .influencer-name {
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.influencer-discovery .influencer-handle {
+  font-size: 0.75rem;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.influencer-discovery .action-cell {
+  justify-content: center;
+}
+
+.influencer-discovery .btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Pagination - Scoped */
+.influencer-discovery .pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.influencer-discovery .pagination span {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.influencer-discovery .pagination-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.influencer-discovery .pagination-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  background: white;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.influencer-discovery .pagination-btn:hover:not(:disabled) {
+  border-color: #e91e63;
+  color: #e91e63;
+}
+
+.influencer-discovery .pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Responsive Design - Scoped */
+@media (max-width: 1200px) {
+  .influencer-discovery .discovery-main {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .influencer-discovery .discovery-main {
+    grid-template-columns: 1fr;
+  }
+  
+  .influencer-discovery .filters-sidebar {
+    order: 2;
+  }
+  
+  .influencer-discovery .influencers-list {
+    order: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .influencer-discovery .search-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+  
+  .influencer-discovery .actions-section {
+    justify-content: center;
+  }
+  
+  .influencer-discovery .bulk-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .influencer-discovery .table-header,
+  .influencer-discovery .table-row {
+    grid-template-columns: 40px 1fr 80px 80px 70px;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  
+  .influencer-discovery .influencer-info {
+    gap: 0.5rem;
+  }
+  
+  .influencer-discovery .avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+  
+  .influencer-discovery .influencer-name {
+    font-size: 0.8rem;
+  }
+  
+  .influencer-discovery .influencer-handle {
+    font-size: 0.7rem;
+  }
+  
+  .influencer-discovery .platform-tabs {
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  
+  .influencer-discovery .platform-tab {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .influencer-discovery .table-header,
+  .influencer-discovery .table-row {
+    grid-template-columns: 30px 1fr 60px;
+    gap: 0.25rem;
+  }
+  
+  .influencer-discovery .table-header .header-cell:nth-child(4),
+  .influencer-discovery .table-header .header-cell:nth-child(5),
+  .influencer-discovery .table-row .table-cell:nth-child(4),
+  .influencer-discovery .table-row .table-cell:nth-child(5) {
+    display: none;
+  }
+}

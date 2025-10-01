@@ -1,0 +1,52 @@
+.billing-grid { display: grid; grid-template-columns: 420px 1fr; gap: 1.25rem; }
+.billing-left, .billing-right { display: grid; gap: 1rem; align-content: start; }
+
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); overflow: hidden; }
+.card-header { padding: .875rem 1rem; border-bottom: 1px solid #f3f4f6; }
+.card-header h3 { margin: 0; font-size: 1rem; font-weight: 600; color: #111827; }
+
+.summary-card { padding: .5rem 1rem 1rem; }
+.summary-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: .75rem; }
+.summary-item { display: flex; gap: .75rem; align-items: center; background: #f9fafb; border: 1px solid #f3f4f6; border-radius: .5rem; padding: .75rem; }
+.summary-icon { width: 36px; height: 36px; border-radius: .5rem; display: grid; place-items: center; background: #E4004B; color: #fff; }
+.summary-value { font-weight: 700; color: #111827; }
+.summary-label { font-size: .75rem; color: #6b7280; }
+
+.plan-card { padding-bottom: 1rem; }
+.plan-content { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 1rem; align-items: start; }
+.plan-name { font-weight: 700; font-size: 1.125rem; color: #111827; }
+.plan-price { font-weight: 700; font-size: 1.5rem; color: #111827; }
+.plan-price span { color: #6b7280; font-size: .875rem; font-weight: 500; margin-left: .25rem; }
+.plan-features { list-style: none; padding: 0; margin: .5rem 0 0; color: #374151; }
+.plan-features li { display: flex; align-items: center; gap: .5rem; font-size: .875rem; }
+.plan-actions { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+
+.payment-card { padding-bottom: 1rem; }
+.payment-list { display: grid; gap: .75rem; padding: 1rem; }
+.payment-item { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: .75rem; padding: .75rem; border: 1px solid #f3f4f6; border-radius: .5rem; }
+.payment-icon { display: grid; place-items: center; height: 40px; border-radius: .5rem; font-weight: 700; color: #fff; }
+.payment-icon.visa { background: #1a1f71; }
+.payment-title { font-weight: 600; color: #111827; }
+.payment-sub { color: #6b7280; font-size: .8rem; }
+.payment-actions { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+
+.invoices-card { padding-bottom: 1rem; }
+.table { padding: 1rem; }
+.thead, .trow { display: grid; grid-template-columns: 1.2fr 1fr 1fr .8fr .8fr; gap: .5rem; }
+.thead { font-size: .8rem; color: #6b7280; font-weight: 600; padding-bottom: .5rem; border-bottom: 1px solid #f3f4f6; }
+.trow { align-items: center; padding: .75rem 0; border-bottom: 1px solid #f9fafb; }
+.status.paid { color: #10b981; font-weight: 600; }
+.status.due { color: #ef4444; font-weight: 600; }
+
+
+.btn-sm { height: 32px; padding: 0 .75rem; font-size: .85rem; }
+.btn-outline { background: #fff; border-color: #e5e7eb; }
+.btn-primary { background: #E4004B; color: #fff; border-color: transparent; }
+.btn-primary:hover { background: #c8003f; }
+.w-100 { width: 100%; }
+
+@media (max-width: 1200px) { .billing-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) { .summary-stats { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 640px) { .thead, .trow { grid-template-columns: 1fr 1fr; } .trow .cell:nth-child(n+3) { display:none; } }
+
+

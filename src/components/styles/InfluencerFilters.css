@@ -1,0 +1,107 @@
+/* Influencer Filters Component */
+.influencer-filters {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(26, 29, 41, 0.08);
+  border: 1px solid var(--it-border);
+  backdrop-filter: blur(10px);
+  height: fit-content;
+  position: sticky;
+  top: 2rem;
+}
+
+.filters-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1A1D29;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.filters-title i {
+  color: var(--it-primary);
+  font-size: 1.1rem;
+}
+
+.filter-section {
+  margin-bottom: 1.5rem;
+}
+
+.filter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color:var(--text-white);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.filter-select,
+.filter-input {
+  border: 1px solid var(--it-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  background: rgba(248, 249, 250, 0.5);
+}
+
+.filter-select:focus,
+.filter-input:focus {
+  border-color: #5B6CFF;
+  box-shadow: 0 0 0 3px rgba(91, 108, 255, 0.1);
+  background: white;
+  transform: translateY(-1px);
+}
+
+.filter-select:hover,
+.filter-input:hover {
+  border-color: rgba(91, 108, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.filter-clear-btn {
+  margin-top: 1rem;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(91, 108, 255, 0.2);
+  color: var(--it-primary);
+}
+
+.filter-clear-btn:hover {
+  background: var(--it-primary);
+  border-color: var(--it-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(91, 108, 255, 0.15);
+}
+
+/* Mobile Responsive */
+@media (max-width: 991.98px) {
+  .influencer-filters {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    position: static;
+    margin-bottom: 2rem;
+  }
+  
+  .filter-section {
+    margin-bottom: 1.25rem;
+  }
+  
+  .filters-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .influencer-filters {
+    padding: 1.25rem;
+  }
+  
+  .filter-section {
+    margin-bottom: 1rem;
+  }
+}

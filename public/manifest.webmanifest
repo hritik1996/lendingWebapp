@@ -1,0 +1,12 @@
+{
+  "name": "InfluenceTie",
+  "short_name": "InfluenceTie",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5B6CFF",
+  "icons": [
+    { "src": "/vite.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
+

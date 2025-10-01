@@ -1,0 +1,24 @@
+/* InfluenceTie Bootstrap Theme 
+ * 
+ * Note: Sass @import deprecation warnings are expected
+ * Bootstrap 5.x still uses @import syntax internally
+ * These warnings will be resolved when Bootstrap migrates to @use
+ * The application works correctly despite these warnings
+ */
+$primary: #E4004B;
+$secondary: #1A1D29;
+$warning: #FFB000;
+$body-color: #1A1D29;
+$body-bg: #ffffff;
+$border-color: #E5E8F0;
+
+// Rounded corners
+$border-radius: .5rem;
+$border-radius-lg: 1rem;
+$border-radius-xl: 1.25rem;
+
+// Import Bootstrap after variable overrides
+// Note: @import is deprecated but Bootstrap 5 still uses it
+// This will be updated when Bootstrap migrates to @use
+@import "bootstrap/scss/bootstrap";
+

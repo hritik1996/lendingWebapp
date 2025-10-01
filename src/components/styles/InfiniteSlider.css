@@ -1,0 +1,60 @@
+/* Generic Infinite Slider Styles */
+
+.infinite-slider-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  user-select: none;
+}
+
+.infinite-slider-track {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  animation: slide-left var(--animation-duration, 30s) linear infinite;
+  width: max-content;
+}
+
+.infinite-slider-track.reverse {
+  animation-name: slide-right;
+}
+
+.infinite-slider-track.pause-on-hover:hover {
+  animation-play-state: paused;
+}
+
+.infinite-slider-item {
+  flex-shrink: 0;
+}
+
+/* Default animation keyframes */
+@keyframes slide-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes slide-right {
+  0% {
+    transform: translateX(-33.333%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .infinite-slider-track {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .infinite-slider-track {
+    gap: 1rem;
+  }
+}

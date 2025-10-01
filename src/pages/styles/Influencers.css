@@ -1,0 +1,126 @@
+/* Influencers Page Styles */
+.influencers-page {
+  min-height: 100vh;
+  position: relative;
+}
+
+.influencers-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.influencers-page > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Grid Layout */
+.influencers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* Pagination */
+.pagination-nav {
+  margin-top: 3rem;
+  padding-top: 2rem;
+}
+
+.pagination {
+  --bs-pagination-padding-x: 1rem;
+  --bs-pagination-padding-y: 0.75rem;
+  --bs-pagination-font-size: 0.9rem;
+  --bs-pagination-color: var(--it-primary);
+  --bs-pagination-bg: white;
+  --bs-pagination-border-width: 2px;
+  --bs-pagination-border-color: rgba(91, 108, 255, 0.1);
+  --bs-pagination-border-radius: 0.75rem;
+  --bs-pagination-hover-color: var(--it-primary);
+  --bs-pagination-hover-bg: rgba(91, 108, 255, 0.05);
+  --bs-pagination-hover-border-color: rgba(91, 108, 255, 0.2);
+  --bs-pagination-focus-color: var(--it-primary);
+  --bs-pagination-focus-bg: rgba(91, 108, 255, 0.05);
+  --bs-pagination-focus-box-shadow: 0 0 0 3px rgba(91, 108, 255, 0.1);
+  --bs-pagination-active-color: white;
+  --bs-pagination-active-bg: var(--it-primary);
+  --bs-pagination-active-border-color: var(--it-primary);
+  --bs-pagination-disabled-color: #6c757d;
+  --bs-pagination-disabled-bg: #E5E8F0;
+  --bs-pagination-disabled-border-color: #E5E8F0;
+}
+
+.page-link {
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin: 0 0.25rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(91, 108, 255, 0.1);
+}
+
+.page-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(91, 108, 255, 0.15);
+}
+
+.page-item.active .page-link {
+  box-shadow: var(--it-primary);
+  transform: translateY(-1px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 991.98px) {
+  .influencers-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .pagination-nav {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .influencers-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .pagination {
+    --bs-pagination-padding-x: 0.75rem;
+    --bs-pagination-padding-y: 0.5rem;
+    --bs-pagination-font-size: 0.85rem;
+  }
+  
+  .page-link {
+    margin: 0 0.15rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .influencers-grid {
+    gap: 1rem;
+  }
+  
+  .pagination-nav {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+  
+  .pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .page-item {
+    margin-bottom: 0.5rem;
+  }
+}

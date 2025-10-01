@@ -1,0 +1,31 @@
+.psh-container {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.psh-left { display:flex; align-items:center; gap:14px; min-width:0; }
+.psh-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; background:linear-gradient(135deg,#e91e63,#ad1457); font-size:20px; }
+.psh-text { min-width:0; }
+.psh-title-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.psh-title { margin:0; font-size:20px; line-height:1.2; font-weight:800; letter-spacing:-0.02em; color:#0f172a; }
+.psh-badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#f3f4f6; color:#374151; text-transform:uppercase; letter-spacing:0.06em; }
+.psh-subtitle { margin:2px 0 0 0; color:#64748b; font-size:14px; }
+
+.psh-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+
+
+@media (max-width: 768px) {
+  .psh-container { padding:16px; border-radius:12px; }
+  .psh-title { font-size:18px; }
+  .psh-icon { width:40px; height:40px; font-size:18px; }
+}
+
+

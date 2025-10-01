@@ -1,0 +1,109 @@
+/* Scroll Pinned Section Styles */
+
+.scroll-pinned-section {
+  position: relative;
+  width: 100%;
+}
+
+/* Ensure smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for webkit browsers */
+.scroll-pinned-section::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-pinned-section::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.scroll-pinned-section::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.scroll-pinned-section::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Ensure proper positioning */
+.sticky {
+  position: sticky;
+  position: -webkit-sticky; /* Safari support */
+}
+
+/* Enhanced text shadows for active state */
+.scroll-pinned-section h3 {
+  transition: all 0.5s ease;
+}
+
+.scroll-pinned-section .text-gray-900 h3 {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth gradient animations */
+.scroll-pinned-section [style*="background"] {
+  transition: background 0.8s ease;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 1024px) {
+  .scroll-pinned-section .sticky {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .scroll-pinned-section .w-1\/2 {
+    width: 100%;
+  }
+  
+  .scroll-pinned-section .px-16 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  
+  .scroll-pinned-section .py-20 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .scroll-pinned-section .text-6xl {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  
+  .scroll-pinned-section .text-3xl {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+  
+  .scroll-pinned-section .px-16 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .scroll-pinned-section .space-y-12 > * + * {
+    margin-top: 2rem;
+  }
+}
+
+/* Performance optimizations */
+.scroll-pinned-section * {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Smooth transitions for all animated elements */
+.scroll-pinned-section .transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 500ms;
+}

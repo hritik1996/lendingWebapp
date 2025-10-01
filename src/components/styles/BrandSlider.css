@@ -1,0 +1,232 @@
+/* Brand Slider Styles */
+.brand-slider-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 2rem 0;
+  padding: 1rem 0;
+}
+
+.brand-slider-track {
+  display: flex;
+  width: fit-content;
+  animation: slide var(--animation-duration, 30s) linear infinite;
+  gap: 2rem;
+}
+
+.brand-slider-track.reverse {
+  animation-direction: reverse;
+}
+
+.brand-slider-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-33.333%));
+  }
+}
+
+.brand-slider-item {
+  flex-shrink: 0;
+  width: 250px;
+  transition: transform 0.3s ease;
+}
+
+.brand-slider-card {
+  background: white;
+  border: 1px solid var(--it-border2);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  height: 140px;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.brand-slider-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(228, 0, 75, 0.02) 0%, rgba(228, 0, 75, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 1.25rem;
+}
+
+.brand-slider-card:hover::before {
+  opacity: 1;
+}
+
+.brand-slider-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(228, 0, 75, 0.15);
+  border-color: rgba(228, 0, 75, 0.2);
+}
+
+.brand-slider-logo {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  max-width: 150px;
+  height: 60px;
+}
+
+.brand-slider-card:hover .brand-slider-logo {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.brand-slider-info {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-slider-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--it-text);
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.025em;
+}
+
+.brand-slider-category {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Gradient Overlay Effects */
+.brand-slider-container::before,
+.brand-slider-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.brand-slider-container::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+
+.brand-slider-container::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+}
+
+/* Different Speed Variations */
+.brand-slider-fast {
+  --animation-duration: 20s;
+}
+
+.brand-slider-medium {
+  --animation-duration: 30s;
+}
+
+.brand-slider-slow {
+  --animation-duration: 45s;
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+  .brand-slider-item {
+    width: 220px;
+  }
+  
+  .brand-slider-card {
+    padding: 1.25rem;
+    height: 130px;
+  }
+  
+  .brand-slider-logo {
+    font-size: 2.25rem;
+  }
+  
+  .brand-slider-name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .brand-slider-item {
+    width: 200px;
+  }
+  
+  .brand-slider-card {
+    padding: 1rem;
+    height: 120px;
+  }
+  
+  .brand-slider-logo {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .brand-slider-name {
+    font-size: 0.95rem;
+  }
+  
+  .brand-slider-category {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-slider-item {
+    width: 180px;
+  }
+  
+  .brand-slider-card {
+    padding: 0.75rem;
+    height: 110px;
+  }
+  
+  .brand-slider-logo {
+    font-size: 1.75rem;
+  }
+  
+  .brand-slider-name {
+    font-size: 0.9rem;
+  }
+  
+  .brand-slider-category {
+    font-size: 0.75rem;
+  }
+  
+  .brand-slider-container::before,
+  .brand-slider-container::after {
+    width: 50px;
+  }
+}
+
+/* Animation Performance Optimization */
+.brand-slider-track {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.brand-slider-card {
+  will-change: transform;
+  backface-visibility: hidden;
+}

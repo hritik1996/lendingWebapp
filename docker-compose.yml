@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"  # Frontend on port 3000, Nginx will proxy to port 80
+    environment:
+      - APP_ENV=production
+      - API_URL=https://api.influencetie.com
+      - APP_NAME=InfluenceTie
+      - APP_VERSION=1.0.0
+      - DEBUG=false
+      - DOMAIN=www.influencetie.com
+    restart: unless-stopped
+    container_name: influencetie-frontend
+    networks:
+      - influencetie-network
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  influencetie-network:
+    external: true  # Use existing network if backend is already running
